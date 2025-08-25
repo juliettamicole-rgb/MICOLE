@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIDIVERSOS - Doces e Salgados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>MIDIVERSOS</h1>
+    <p>Faz-se encomendas de doces e salgados para todos eventos</p>
+    <p>Contactos: 934717353</p>
+  </header>
+
+  <section class="cardapio">
+    <h2>Nosso Cardápio</h2>
+    <div class="produtos">
+      <div class="produto">
+        <img src="images/bolo1.jpg" alt="Bolo de Chocolate">
+        <h3>Bolo de Chocolate</h3>
+        <p>3.500 Kz</p>
+      </div>
+      <div class="produto">
+        <img src="images/empada.jpg" alt="Empada de Frango">
+        <h3>Empada de Frango</h3>
+        <p>1.200 Kz</p>
+      </div>
+      <div class="produto">
+        <img src="images/brigadeiro.jpg" alt="Brigadeiro">
+        <h3>Brigadeiro</h3>
+        <p>500 Kz</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="encomenda">
+    <h2>Faça sua Encomenda</h2>
+    <form onsubmit="abrirWhatsApp(event)">
+      <input type="text" placeholder="Nome" name="nome" required>
+      <input type="tel" placeholder="Telefone" name="telefone" required>
+      <textarea placeholder="Produtos e Quantidade" name="mensagem" required></textarea>
+      <button type="submit">Enviar via WhatsApp</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2025 MIDIVERSOS - Todos os direitos reservados
+  </footer>
+
+<script>
+function abrirWhatsApp(event) {
+  event.preventDefault();
+  const form = event.target;
+  const nome = form.nome.value;
+  const telefone = form.telefone.value;
+  const mensagem = form.mensagem.value;
+  const link = `https://wa.me/244934717353?text=Olá,%20meu%20nome%20é%20${nome}%20(${telefone})%20e%20gostaria%20de%20encomendar:%20${encodeURIComponent(mensagem)}`;
+  window.open(link, "_blank");
+}
+</script>
+</body>
+</html>
